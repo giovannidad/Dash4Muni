@@ -5,6 +5,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/). Le 
 ## [Non rilasciato]
 
 ### Aggiunto
+- Supporto HTTPS: gli indirizzi `http://` non risultano più guasti da una pagina HTTPS; opzione `forceHttps` per il redirect.
 - Pubblicazione automatica della demo (configurazione `esempio`) su GitHub Pages.
 - `allowQuery: false` in `comune.json`: ignora `?comune=` e usa sempre il comune di default.
 

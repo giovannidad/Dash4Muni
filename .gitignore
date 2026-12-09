@@ -19,3 +19,6 @@ Thumbs.db
 # Prove locali
 /scratch/
 /tmp/
+
+# Pacchetti con configurazioni reali
+*.zip

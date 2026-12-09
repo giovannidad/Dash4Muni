@@ -78,6 +78,7 @@ Tutte le voci sono facoltative tranne dove indicato; un testo può essere una st
 | `layout` | vedi sotto |
 | `linkTarget` | `"_blank"` apre i link in una nuova scheda (default), `"_self"` nella stessa. Vale per collegamenti, feed, logo e barra in fondo |
 | `searchInNewTab` | `true` apre i risultati di ricerca in una nuova scheda |
+| `forceHttps` | `true` riporta su HTTPS chi apre la pagina in HTTP (default `false`). Vedi [HTTPS](#https) |
 | `refreshSeconds` | ogni quanti secondi la dashboard rilegge lo stato dei servizi. Se manca, o vale 0, non c'è aggiornamento automatico (resta il pulsante ↻). Consigliato 120 |
 | `timeoutSeconds` | timeout dei controlli e dei feed dal browser (default 8) |
 | `feedProxy` | indirizzo del proxy per i feed RSS; `{url}` è sostituito dall'indirizzo del feed. Vuoto: nessun proxy |
@@ -98,6 +99,22 @@ Un blocco con `"column": 3` finisce nell'ultima colonna disponibile quando le co
 ### Apertura dei collegamenti
 
 L'ordine di priorità è: `"target"` sul collegamento, `"target"` sul blocco, `linkTarget` in `settings.json`, `"_blank"`. I valori ammessi sono `"_blank"` e `"_self"`.
+
+## HTTPS
+
+La dashboard usa solo percorsi relativi e funziona sia in HTTP sia in HTTPS: il certificato si configura sul web server.
+
+- **Redirect a HTTPS**: meglio sul web server. In Apache:
+
+  ```apache
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  ```
+
+  In nginx: `return 301 https://$host$request_uri;` nel blocco `server` della porta 80.
+- **Se non puoi configurare il server**: `"forceHttps": true` in `settings.json` fa il redirect dal browser (non in locale). Attivalo solo se il certificato c'è già.
+- **Indirizzi `http://` da controllare**: da una pagina HTTPS il browser non può contattarli, quindi il pallino resta neutro. Con il [monitoraggio sul server](#stato-dei-servizi-e-avviso-email) vengono controllati normalmente.
 
 ## Sezioni e blocchi
 

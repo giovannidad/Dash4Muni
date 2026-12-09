@@ -8,6 +8,7 @@
   "language": "Lingua",
   "status.checking": "Controllo in corso…",
   "status.ok": "Raggiungibile (HTTP 200)",
+  "status.mixed": "Non verificabile: indirizzo http da una pagina https",
   "status.reachable": "Raggiungibile (codice HTTP non leggibile dal browser)",
   "status.http": "Errore HTTP {code}",
   "status.up_code": "Online (HTTP {code})",

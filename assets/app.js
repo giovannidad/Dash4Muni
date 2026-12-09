@@ -683,6 +683,11 @@
   }
 
   async function probe(url) {
+    // Una pagina HTTPS non può contattare indirizzi http:// (contenuto misto):
+    // il servizio non è "giù", semplicemente il browser non può verificarlo.
+    if (location.protocol === 'https:' && new URL(url, location.href).protocol === 'http:') {
+      return { cls: 'na', msg: t('status.mixed') };
+    }
     const ms = (state.settings.timeoutSeconds || 8) * 1000;
     const run = async (mode) => {
       const ctl = new AbortController();
@@ -838,6 +843,12 @@
     await pickComune();
     try { state.settings = await getJSON(res('settings.json')); }
     catch (e) { state.settings = {}; showNotice(t('error.load', { file: res('settings.json') })); }
+    // "forceHttps": true in settings.json riporta su HTTPS chi arriva in HTTP (non in locale).
+    if (state.settings.forceHttps === true && location.protocol === 'http:'
+        && !/^(localhost|127\.0\.0\.1|\[::1\])$|\.(localhost|test)$/.test(location.hostname)) {
+      location.replace('https:' + location.href.slice(location.protocol.length));
+      return;
+    }
 
     await loadStrings();
     applyTheme();
